@@ -27,8 +27,7 @@ Run make to compile and build the executables from the LAST-Plus root directory.
 
 ## Running LAST-Plus
 
-Usage: lastal [options] lastdb-name fasta-sequence-file(s)
-Find local sequence alignments.
+###### LAST+ Options
 
 Score options (default settings):
 * -r: match score   (DNA: 1, 0<Q<5:  6)
