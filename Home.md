@@ -85,6 +85,6 @@ Usage: lastdb [options] output-name fasta-sequence-file(s)
 Prepare sequences for subsequent alignment with lastal.
 
 Main Options:
--h: show all options and their default settings
--p: interpret the sequences as proteins
--c: soft-mask lowercase letters
+-h: show all options and their default settings //
+-p: interpret the sequences as proteins //
+-c: soft-mask lowercase letters //
