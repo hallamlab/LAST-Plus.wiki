@@ -72,8 +72,12 @@ Miscellaneous options (default settings):
                   4=prb, 5=PSSM (0)
 -S: Optional bit-Score cutoff value (20)
 -E: Optional e-value cutoff value (1e-06) 
+-P: Optional number of threads (1)
+-K: Optional number of top hits wanted (10)
 
 The recommended usage is with the optional e-value and bit-score cutoffs, top hits and with as many threads as there are cores.
+##### EXAMPLE: ./lastal+ -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] [input file] [reference formatted database]
+
 
 In order to use LAST+, a LAST database must first be formatted using the lastdb and a reference database file. 
 
