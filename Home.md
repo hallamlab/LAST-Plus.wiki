@@ -18,6 +18,7 @@ LAST-Plus has the following dependencies:
 make
 g++
 To install LAST-Plus, please follow the steps below:
+* It is highly suggested to pull the source code and build rather than downloading a release as the releases may be behind the current source code.
 
 Download the latest release or clone the github repository and skip to step 3.
 
