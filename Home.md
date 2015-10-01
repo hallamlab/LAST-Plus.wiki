@@ -49,7 +49,7 @@ Cosmetic options (default settings):
 * -h: show all options and their default settings
 * -v: be verbose: write messages about what lastal is doing
 * -o: output file
-* -f: output format: 0=tabular, 1=maf (1) 2=BLAST-like
+* -f: output format: 0=tabular, 1=maf 2=BLAST-like (2)
 
 Miscellaneous options (default settings):
 * -s: strand: 0=reverse, 1=forward, 2=both (2 for DNA, 1 for protein)
@@ -69,6 +69,7 @@ Miscellaneous options (default settings):
                  4=column ambiguity estimates, 5=gamma-centroid, 6=LAMA (3)
 * -Q: input format: 0=fasta, 1=fastq-sanger, 2=fastq-solexa, 3=fastq-illumina,
                   4=prb, 5=PSSM (0)
+* -V: Version information
 * -S: Optional bit-Score cutoff value (20)
 * -E: Optional e-value cutoff value (1e-06) 
 * -P: Optional number of threads (1)
@@ -76,7 +77,7 @@ Miscellaneous options (default settings):
 
 The recommended usage is with the optional e-value and bit-score cutoffs, top hits and with as many threads as there are cores.
 ###### USAGE EXAMPLE: 
-./lastal+ -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] [input file] [reference formatted database]
+./lastal+ -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [input file] [reference formatted database]
 
 ###### NOTE: 
 In order to use LAST+, a LAST database must first be formatted using the lastdb binary and a reference database file. The lastdb binary is created inside the LAST+ root directory when make is run from within the LAST+ root directory.
@@ -84,7 +85,7 @@ In order to use LAST+, a LAST database must first be formatted using the lastdb 
 LAST+ is fully supported for FASTA files, FASTQ file support is currently untested therefore it is advised to use FASTA reference databases and input files.
 
 
-###### USAGE: lastdb [options] output-name fasta-sequence-file(s)
+###### USAGE: lastdb [options] -o outputFile output-name fasta-sequence-file(s)
 Prepare sequences for subsequent alignment with lastal.
 
 Main Options:
