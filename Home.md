@@ -86,7 +86,7 @@ In order to use LAST+, a LAST database must first be formatted using the lastdb 
 LAST+ is fully supported for FASTA files, FASTQ file support is currently untested therefore it is advised to use FASTA reference databases and input files.
 
 
-###### USAGE: lastdb [options] -o outputFile output-name fasta-sequence-file(s)
+###### USAGE: lastdb+ [options] output-name fasta-sequence-file(s)
 Prepare sequences for subsequent alignment with lastal.
 
 Main Options:
