@@ -28,8 +28,33 @@ Run make to compile and build the executables from the LAST-Plus root directory.
 
 ## Running LAST-Plus
 
+The recommended usage is with the optional e-value and bit-score cutoffs, top hits and with as many threads as there are cores.
+
+###### SUPPORTED ALIGNMENT TYPES:
+* Protein - Protein (blastp): lastal+ [options] -o outputFile amino-acid-lastdb-name amino-acid-fasta-sequence-file(s)
+* DNA - Protein     (blastx): lastal+ [options] -F -o outputFile amino-acid-lastdb-name DNA-fasta-sequence-file(s)
+* DNA - DNA         (blastn): lastal+ [options] -o outputFile DNA-lastdb-name DNA-fasta-sequence-file(s)
+
+###### USAGE EXAMPLE: 
+* make
+
+* ./lastdb+ [options] [reference formatted database name] [fasta-sequence-file(s)]
+Prepare sequences for subsequent alignment with lastal.
+
+* ./lastal+ -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [input file] [reference formatted database name]
+Perform alignments
+
 ###### LAST+ Options
 
+LAST+ Functionality:
+* -V: Version information
+* -S: Optional bit-Score cutoff value (20)
+* -E: Optional e-value cutoff value (1e-06)
+* -P: Optional number of threads (1)
+* -K: Optional number of top hits wanted (10)
+* -o: output file
+
+Inherited LAST Functionality:
 Score options (default settings):
 * -r: match score   (DNA: 1, 0<Q<5:  6)
 * -q: mismatch cost (DNA: 1, 0<Q<5: 18)
@@ -49,7 +74,6 @@ Score options (default settings):
 Cosmetic options (default settings):
 * -h: show all options and their default settings
 * -v: be verbose: write messages about what lastal is doing
-* -o: output file
 * -f: output format: 0=tabular, 1=maf 2=BLAST-like (2)
 
 Miscellaneous options (default settings):
@@ -70,26 +94,9 @@ Miscellaneous options (default settings):
                  4=column ambiguity estimates, 5=gamma-centroid, 6=LAMA (3)
 * -Q: input format: 0=fasta, 1=fastq-sanger, 2=fastq-solexa, 3=fastq-illumina,
                   4=prb, 5=PSSM (0)
-* -V: Version information
-* -S: Optional bit-Score cutoff value (20)
-* -E: Optional e-value cutoff value (1e-06) 
-* -P: Optional number of threads (1)
-* -K: Optional number of top hits wanted (10)
-
-The recommended usage is with the optional e-value and bit-score cutoffs, top hits and with as many threads as there are cores.
-###### USAGE EXAMPLE: 
-./lastal+ -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [input file] [reference formatted database]
 
 ###### NOTE: 
 In order to use LAST+, a LAST database must first be formatted using the lastdb binary and a reference database file. The lastdb binary is created inside the LAST+ root directory when make is run from within the LAST+ root directory.
+
 ###### NOTE:
 LAST+ is fully supported for FASTA files, FASTQ file support is currently untested therefore it is advised to use FASTA reference databases and input files.
-
-
-###### USAGE: lastdb+ [options] output-name fasta-sequence-file(s)
-Prepare sequences for subsequent alignment with lastal.
-
-Main Options:
-* -h: show all options and their default settings //
-* -p: interpret the sequences as proteins
-* -c: soft-mask lowercase letters  
