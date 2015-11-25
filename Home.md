@@ -101,3 +101,9 @@ In order to use LAST+, a LAST database must first be formatted using the lastdb 
 
 ###### NOTE:
 LAST+ is fully supported for FASTA files, FASTQ file support is currently untested therefore it is advised to use FASTA reference databases and input files.
+
+
+## Results
+LAST+ normalizes the score and evalue using the same normalization scheme as BLAST and most major aligners. This may lead to a difference in results from LAST+ and LAST.
+More information on the normalization scheme can be found here:
+http://www.ncbi.nlm.nih.gov/BLAST/tutorial/
