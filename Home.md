@@ -6,6 +6,7 @@ LAST+: Optimized threading for fast annotation
 ###### [Overview](#overview-1)
 ###### [Setup and Dependencies](#setup-and-dependencies-1)
 ###### [Running LAST-Plus](#running-last-plus-1)
+###### [LAST/LAST+ Result Differences](#lastlast-result-differences)
 
 ## Overview
 
@@ -103,7 +104,7 @@ In order to use LAST+, a LAST database must first be formatted using the lastdb 
 LAST+ is fully supported for FASTA files, FASTQ file support is currently untested therefore it is advised to use FASTA reference databases and input files.
 
 
-## Results
+## LAST/LAST+ Result Differences
 LAST+ normalizes the score and evalue using the same normalization scheme as BLAST and most major aligners. This may lead to a difference in results from LAST+ and LAST.
 More information on the normalization scheme can be found here:
 http://www.ncbi.nlm.nih.gov/BLAST/tutorial/
