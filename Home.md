@@ -6,7 +6,7 @@ LAST+: Optimized threading for fast annotation
 ###### [Overview](#overview-1)
 ###### [Setup and Dependencies](#setup-and-dependencies-1)
 ###### [Running LAST-Plus](#running-last-plus-1)
-###### [LAST/LAST+ Result Differences](#lastlast-result-differences)
+###### [LAST/LAST+ Result Differences](#lastlast-result-differences-1)
 
 ## Overview
 
