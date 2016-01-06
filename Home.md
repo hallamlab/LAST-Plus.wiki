@@ -43,7 +43,7 @@ The recommended usage is with the optional e-value and bit-score cutoffs, top hi
 * ./lastdb+ [options] [reference formatted database name] [fasta-sequence-file(s)]
 Prepare sequences for subsequent alignment with lastal.
 
-* ./lastal+ -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [input file] [reference formatted database name]
+* ./lastal+ -P [as many cores] -K [parsing limit for HSPs] -E [e-value cutoff] -S [score cutoff] -o [outputFile] [reference formatted database name] [input file]
 Perform alignments
 
 ###### LAST+ Options
