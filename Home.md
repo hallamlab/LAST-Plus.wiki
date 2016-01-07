@@ -37,9 +37,31 @@ The recommended usage is with the optional e-value and bit-score cutoffs, top hi
 * DNA - Protein     (blastx): lastal+ [options] -F -o outputFile amino-acid-lastdb-name DNA-fasta-sequence-file(s)
 * DNA - DNA         (blastn): lastal+ [options] -o outputFile DNA-lastdb-name DNA-fasta-sequence-file(s)
 
-###### USAGE EXAMPLE: 
-* make
+## INPUT FILE CASES: 
 
+Example usage:
+
+protein to protein (BLASTP) (fasta)
+* lastal+ [options] -o outputFile -P 24 amino-acid-database amino-acid-fasta 
+
+where -P is the number of threads 
+
+nucleotide to protein (BLASTX) (fasta)
+* lastal+ [options] -o outputFile -P 24 -F 15 amino-acid-database nucleotide-fasta 
+
+where -P is the number of threads and -F specifies the frame shift cost and tells LAST to interpret the query sequences as nucleotides 
+
+nucleotide to nucleotide (BLASTN) (fasta)
+* lastal+ [options] -o outputFile -P 24 -F 15 nucleotide-database-fasta nucleotide-fasta 
+
+where -P is the number of threads and -F specifies the frame shift cost and tells LAST to interpret the query sequences as nucleotides 
+
+nucleotide to nucleotide (BLASTN) (fastq)
+* lastal+ [options] -o outputFile -P 24 -F 15 -Q 3 nucleotide-database-fastq nucleotide-fastq
+
+where -P is the number of threads, -F specifies the frame shift cost and tells LAST to interpret the query sequences as nucleotides, and -Q denotes the use of a fastq query file
+
+###### USAGE EXAMPLE: 
 * ./lastdb+ [options] [reference formatted database name] [fasta-sequence-file(s)]
 Prepare sequences for subsequent alignment with lastal.
 
