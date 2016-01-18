@@ -90,7 +90,7 @@ Score options (default settings):
 * -A: insertion existence cost (a)
 * -B: insertion extension cost (b)
 * -c: unaligned residue pair cost (off)
-* -F: frameshift cost (off) (required for BLASTp)
+* -F: frameshift cost (off) (required for BLASTX)
 * -x: maximum score drop for gapped alignments (max[y, e-1])
 * -y: maximum score drop for gapless alignments (t*10)
 * -z: maximum score drop for final gapped alignments (x)
