@@ -46,22 +46,24 @@ Example usage:
 protein to protein (BLASTP) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 amino-acid-fasta-database amino-acid-fasta 
 
-where -P is the number of threads 
+-P (number of threads)
 
 nucleotide to protein (BLASTX) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 -F amino-acid-fasta-database nucleotide-fasta 
 
-where -P is the number of threads and -F that BLASTp should be used and tells LAST to interpret the query sequences as nucleotides 
+-P (number of threads)
+-F (frameshift cost, informs LAST+ that BLASTX is alignment is required)
 
 nucleotide to nucleotide (BLASTN) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 nucleotide-database-fasta nucleotide-fasta 
 
-where -P is the number of threads
+-P (number of threads)
 
 nucleotide to nucleotide (BLASTN) (fastq-input) (fastq-database)
 * lastal+ [options] -o outputFile -P 24 -F -Q 3 nucleotide-database-fastq nucleotide-fastq
 
-where -P is the number of threads, and -Q denotes the use of a fastq query file
+-P (number of threads)
+-Q (input format) 0=fasta, 1=fastq-sanger, 2=fastq-solexa, 3=fastq-illumina, 4=prb, 5=PSSM (0, FASTA by default)
 
 ###### USAGE EXAMPLE: 
 * ./lastdb+ [options] [reference formatted database name] [fasta-sequence-file(s)]
