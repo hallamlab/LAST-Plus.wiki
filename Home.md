@@ -37,29 +37,31 @@ The recommended usage is with the optional e-value and bit-score cutoffs, top hi
 * DNA - Protein     (blastx): lastal+ [options] -F -o outputFile amino-acid-lastdb-name DNA-fasta-sequence-file(s)
 * DNA - DNA         (blastn): lastal+ [options] -o outputFile DNA-lastdb-name DNA-fasta-sequence-file(s)
 
-## INPUT FILE CASES: 
+###### INPUT FILE CASES: 
+
+* All alignment in LAST+ must be from matching file types. Therefore to align a FASTA input file, the reference database must have been formatted from a FASTA file and similarly to align a FASTQ input file, the reference database must have been formatted from a FASTQ file. FASTA and FASTQ alignment guidelines are given below. Please do not attempt to mix FASTA and FASTQ inputs and databases as that is an unsupported action.
 
 Example usage:
 
-protein to protein (BLASTP) (fasta)
-* lastal+ [options] -o outputFile -P 24 amino-acid-database amino-acid-fasta 
+protein to protein (BLASTP) (fasta-input) (fasta-database)
+* lastal+ [options] -o outputFile -P 24 amino-acid-fasta-database amino-acid-fasta 
 
 where -P is the number of threads 
 
-nucleotide to protein (BLASTX) (fasta)
-* lastal+ [options] -o outputFile -P 24 -F 15 amino-acid-database nucleotide-fasta 
+nucleotide to protein (BLASTX) (fasta-input) (fasta-database)
+* lastal+ [options] -o outputFile -P 24 -F amino-acid-fasta-database nucleotide-fasta 
 
-where -P is the number of threads and -F specifies the frame shift cost and tells LAST to interpret the query sequences as nucleotides 
+where -P is the number of threads and -F that BLASTp should be used and tells LAST to interpret the query sequences as nucleotides 
 
-nucleotide to nucleotide (BLASTN) (fasta)
-* lastal+ [options] -o outputFile -P 24 -F 15 nucleotide-database-fasta nucleotide-fasta 
+nucleotide to nucleotide (BLASTN) (fasta-input) (fasta-database)
+* lastal+ [options] -o outputFile -P 24 nucleotide-database-fasta nucleotide-fasta 
 
-where -P is the number of threads and -F specifies the frame shift cost and tells LAST to interpret the query sequences as nucleotides 
+where -P is the number of threads
 
-nucleotide to nucleotide (BLASTN) (fastq)
-* lastal+ [options] -o outputFile -P 24 -F 15 -Q 3 nucleotide-database-fastq nucleotide-fastq
+nucleotide to nucleotide (BLASTN) (fastq-input) (fastq-database)
+* lastal+ [options] -o outputFile -P 24 -F -Q 3 nucleotide-database-fastq nucleotide-fastq
 
-where -P is the number of threads, -F specifies the frame shift cost and tells LAST to interpret the query sequences as nucleotides, and -Q denotes the use of a fastq query file
+where -P is the number of threads, and -Q denotes the use of a fastq query file
 
 ###### USAGE EXAMPLE: 
 * ./lastdb+ [options] [reference formatted database name] [fasta-sequence-file(s)]
@@ -88,7 +90,7 @@ Score options (default settings):
 * -A: insertion existence cost (a)
 * -B: insertion extension cost (b)
 * -c: unaligned residue pair cost (off)
-* -F: frameshift cost (off)
+* -F: frameshift cost (off) (required for BLASTp)
 * -x: maximum score drop for gapped alignments (max[y, e-1])
 * -y: maximum score drop for gapless alignments (t*10)
 * -z: maximum score drop for final gapped alignments (x)
@@ -122,11 +124,8 @@ Miscellaneous options (default settings):
 ###### NOTE: 
 In order to use LAST+, a LAST database must first be formatted using the lastdb binary and a reference database file. The lastdb binary is created inside the LAST+ root directory when make is run from within the LAST+ root directory.
 
-###### NOTE:
-LAST+ is fully supported for FASTA files, FASTQ file support is currently untested therefore it is advised to use FASTA reference databases and input files.
-
-
 ## LAST/LAST+ Result Differences
 LAST+ normalizes the score and evalue using the same normalization scheme as BLAST and most modern aligners. This may lead to a difference in results from LAST+ and LAST.
+
 More information on the normalization scheme can be found here:
 http://www.ncbi.nlm.nih.gov/BLAST/tutorial/
