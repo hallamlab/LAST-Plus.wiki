@@ -52,6 +52,7 @@ nucleotide to protein (BLASTX) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 -F amino-acid-fasta-database nucleotide-fasta 
 
 -P (number of threads)
+
 -F (frameshift cost, informs LAST+ that BLASTX is alignment is required)
 
 nucleotide to nucleotide (BLASTN) (fasta-input) (fasta-database)
@@ -63,6 +64,7 @@ nucleotide to nucleotide (BLASTN) (fastq-input) (fastq-database)
 * lastal+ [options] -o outputFile -P 24 -F -Q 3 nucleotide-database-fastq nucleotide-fastq
 
 -P (number of threads)
+
 -Q (input format) 0=fasta, 1=fastq-sanger, 2=fastq-solexa, 3=fastq-illumina, 4=prb, 5=PSSM (0, FASTA by default)
 
 ###### USAGE EXAMPLE: 
