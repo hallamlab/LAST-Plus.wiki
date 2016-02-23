@@ -83,6 +83,7 @@ LAST+ Functionality:
 * -P: Optional number of threads (1)
 * -K: Optional number of top hits wanted (10)
 * -o: output file
+* -X: Temporary directory path for sorting files 
 
 Inherited LAST Functionality:
 Score options (default settings):
