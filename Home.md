@@ -105,7 +105,6 @@ Score options (default settings):
 Cosmetic options (default settings):
 * -h: show all options and their default settings
 * -v: be verbose: write messages about what lastal is doing
-* -f: output format: 0=tabular, 1=maf 2=BLAST-like (2)
 
 Miscellaneous options (default settings):
 * -s: strand: 0=reverse, 1=forward, 2=both (2 for DNA, 1 for protein)
