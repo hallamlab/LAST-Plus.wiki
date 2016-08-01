@@ -34,7 +34,6 @@ The recommended usage is with the optional e-value and bit-score cutoffs, top hi
 
 ###### SUPPORTED ALIGNMENT TYPES:
 * Protein - Protein (blastp): lastal+ [options] -o outputFile amino-acid-lastdb-name amino-acid-fasta-sequence-file(s)
-* DNA - Protein     (blastx): lastal+ [options] -F -o outputFile amino-acid-lastdb-name DNA-fasta-sequence-file(s)
 * DNA - DNA         (blastn): lastal+ [options] -o outputFile DNA-lastdb-name DNA-fasta-sequence-file(s)
 
 ###### INPUT FILE CASES: 
@@ -52,8 +51,6 @@ nucleotide to protein (BLASTX) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 -F amino-acid-fasta-database nucleotide-fasta 
 
 -P (number of threads)
-
--F (frameshift cost, informs LAST+ that BLASTX is alignment is required)
 
 nucleotide to nucleotide (BLASTN) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 nucleotide-database-fasta nucleotide-fasta 
@@ -95,7 +92,6 @@ Score options (default settings):
 * -A: insertion existence cost (a)
 * -B: insertion extension cost (b)
 * -c: unaligned residue pair cost (off)
-* -F: frameshift cost (off) (required for BLASTX)
 * -x: maximum score drop for gapped alignments (max[y, e-1])
 * -y: maximum score drop for gapless alignments (t*10)
 * -z: maximum score drop for final gapped alignments (x)
