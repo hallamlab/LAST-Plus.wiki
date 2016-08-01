@@ -47,11 +47,6 @@ protein to protein (BLASTP) (fasta-input) (fasta-database)
 
 -P (number of threads)
 
-nucleotide to protein (BLASTX) (fasta-input) (fasta-database)
-* lastal+ [options] -o outputFile -P 24 -F amino-acid-fasta-database nucleotide-fasta 
-
--P (number of threads)
-
 nucleotide to nucleotide (BLASTN) (fasta-input) (fasta-database)
 * lastal+ [options] -o outputFile -P 24 nucleotide-database-fasta nucleotide-fasta 
 
@@ -129,3 +124,5 @@ LAST+ normalizes the score and evalue using the same normalization scheme as BLA
 
 More information on the normalization scheme can be found here:
 http://www.ncbi.nlm.nih.gov/BLAST/tutorial/
+
+LAST+ uses disk based algorithms to sort the output when memory is low. This allows graceful scaling of memory usage to allow even low resource machines use LAST+ for alignment.
