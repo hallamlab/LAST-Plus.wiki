@@ -6,6 +6,7 @@ LAST+: Optimized threading for fast annotation
 ###### [Overview](#overview-1)
 ###### [Setup and Dependencies](#setup-and-dependencies-1)
 ###### [Running LAST-Plus](#running-last-plus-1)
+###### [Output](#output-1)
 ###### [LAST/LAST+ Result Differences](#lastlast-result-differences-1)
 
 ## Overview
@@ -118,6 +119,9 @@ Miscellaneous options (default settings):
 
 ###### NOTE: 
 In order to use LAST+, a LAST database must first be formatted using the lastdb binary and a reference database file. The lastdb binary is created inside the LAST+ root directory when make is run from within the LAST+ root directory.
+
+## Output
+LAST+ will produce it's output in the tabular format popularized by BLAST. The number of top hits can be minimized via the -K flag which retains on the top K hits and will be sorted.
 
 ## LAST/LAST+ Result Differences
 LAST+ normalizes the score and evalue using the same normalization scheme as BLAST and most modern aligners. This may lead to a difference in results from LAST+ and LAST.
