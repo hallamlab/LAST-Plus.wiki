@@ -27,7 +27,7 @@ Download the latest release and unzip the downloaded file This will automaticall
 Or
 
 1. Clone the github repository 
-* git clone https://github.com/hallamlab/FAST
+** git clone https://github.com/hallamlab/FAST
 
 2. cd into the FAST folder
 * cd FAST
